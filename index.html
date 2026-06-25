@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Emilia | A World Built for You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff007f; /* Hot Pink */
+            --soft-pink: #f8c2e6;
+            --deep-purple: #2e1065;
+            --gold: #fde047;
+            --dark: #050505;
+            --light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- 1. CINEMATIC INTRO SEQUENCE --- */
+        #welcome-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(5, 5, 5, 1);
+            z-index: 10001;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 2s ease, transform 2s ease, visibility 2s;
+        }
+
+        .popup-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5.5rem;
+            color: var(--soft-pink);
+            text-shadow: 0 0 25px rgba(255, 0, 127, 0.8), 0 0 50px rgba(255, 0, 127, 0.4);
+            opacity: 0;
+            filter: blur(15px);
+            transform: scale(0.8);
+            animation: cinematicFadeIn 4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes cinematicFadeIn {
+            0% { opacity: 0; filter: blur(15px); transform: scale(0.8); }
+            30% { opacity: 1; filter: blur(0px); transform: scale(1.05); }
+            70% { opacity: 1; filter: blur(0px); transform: scale(1); text-shadow: 0 0 35px rgba(255, 0, 127, 1); }
+            100% { opacity: 0; filter: blur(10px); transform: scale(1.2); }
+        }
+
+        /* --- 2. ENTRANCE GATEWAY (THE QUESTION) --- */
+        #entry-gate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #05020a 100%);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0; /* Hidden initially, revealed by JS after intro */
+            transition: all 1.5s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        .gate-card {
+            text-align: center;
+            padding: 60px;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8), inset 0 0 40px rgba(255,0,127,0.1);
+            max-width: 500px;
+            width: 90%;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 1.5s ease;
+        }
+
+        .gate-card.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gate-card h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+        }
+
+        .gate-card p {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, var(--primary), #7928ca);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 100px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 25px rgba(255, 0, 127, 0.4); }
+            100% { box-shadow: 0 0 45px rgba(255, 0, 127, 0.8), 0 0 15px rgba(121, 40, 202, 0.8); }
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1) translateY(-5px);
+            animation: none;
+            box-shadow: 0 10px 50px rgba(255, 0, 127, 1);
+        }
+
+        /* --- 3. ADVANCED PARALLAX BACKGROUND EFFECTS --- */
+        #bokeh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Particle Wrappers allow scroll parallax without breaking float animations */
+        .particle-wrapper {
+            position: absolute;
+            will-change: transform;
+        }
+
+        .heart, .dust {
+            will-change: transform, opacity;
+        }
+
+        .heart {
+            color: var(--primary);
+            text-shadow: 0 0 15px var(--primary);
+            animation: floatUp linear infinite;
+        }
+
+        .dust {
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white, 0 0 20px var(--soft-pink);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- MAIN LAYOUT --- */
+        #content {
+            display: none;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px;
+            position: relative;
+            text-align: center;
+        }
+
+        /* --- PAGE 1: THE REVEAL --- */
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 7rem;
+            font-weight: 700;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #ffffff, #ff80bf, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(60px) scale(0.9);
+            transition: 1.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            filter: blur(10px);
+        }
+
+        .reveal .hero-title {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* --- PAGE 2: THE POEM --- */
+        .poem-box {
+            max-width: 800px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2.5rem;
+            color: var(--soft-pink);
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 2s all ease;
+            text-shadow: 0 0 20px rgba(248, 194, 230, 0.2);
+        }
+
+        .reveal .poem-box {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- PAGE 3: THE INTERACTIVE PHOTO --- */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .image-card {
+            position: relative;
+            height: 600px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+            transform: perspective(1000px) rotateY(-15deg);
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+            border: 2px solid rgba(255, 255, 127, 0.1);
+            background: #111;
+        }
+
+        .image-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 0, 127, 0.3), rgba(121, 40, 202, 0.3));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(1.1) contrast(1.05);
+            transition: filter 0.5s ease, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .image-card:hover::after { opacity: 1; }
+        
+        .image-card:hover img {
+            filter: brightness(1.2) contrast(1.15) saturate(1.2);
+            transform: scale(1.08);
+        }
+
+        .image-card:hover {
+            box-shadow: 0 40px 100px rgba(255, 0, 127, 0.4), 0 0 40px rgba(121, 40, 202, 0.3);
+        }
+
+        .text-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(255,0,127,0.3);
+        }
+
+        .text-card p {
+            font-size: 1.2rem;
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--deep-purple));
+            color: white;
+            padding: 22px 50px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 15px 30px rgba(255, 0, 127, 0.3);
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 0, 127, 0.6);
+        }
+
+        /* --- PAGE 4: FINALE --- */
+        .finale {
+            background: linear-gradient(to top, #1a0b2e, transparent);
+        }
+
+        .sajan-tag {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--light);
+            margin-top: 50px;
+            opacity: 0.9;
+        }
+
+        .heart-icon {
+            display: inline-block;
+            color: var(--primary);
+            text-shadow: 0 0 20px var(--primary);
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.3); }
+        }
+
+        @media (max-width: 900px) {
+            .photo-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 4rem; }
+            .image-card { height: 450px; transform: none !important; }
+            .popup-card h2 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Player -->
+    <audio id="bgMusic" src="song.mpeg" loop preload="auto"></audio>
+
+    <!-- Cinematic Intro -->
+    <div id="welcome-popup">
+        <div class="popup-card">
+            <h2>Hi Emilia</h2>
+        </div>
+    </div>
+
+    <!-- Parallax Background -->
+    <div id="bokeh"></div>
+
+    <!-- Entrance Gate -->
+    <div id="entry-gate">
+        <div class="gate-card" id="gate-content">
+            <h1>Hi Emilia...</h1>
+            <p>I built a little world just for you.</p>
+            <button class="btn-yes" onclick="startExperience()">Open it?</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="content">
+        <section class="reveal-section">
+            <h1 class="hero-title">Emilia <span>BABE</span></h1>
+            <p style="letter-spacing: 8px; color: var(--primary); font-weight: bold; text-shadow: 0 0 10px rgba(255,0,127,0.5);">YOU ARE STUNNING</p>
+        </section>
+
+        <section class="reveal-section">
+            <div class="poem-box">
+                "In a world of pixels and screens,<br>
+                you are the only thing that feels<br>
+                truly <span style="color:#fff; text-shadow: 0 0 15px #fff;">Magic</span>."
+            </div>
+        </section>
+
+        <section class="reveal-section">
+            <div class="photo-grid">
+                <div class="image-card" id="tilt-card">
+                    <img src="X:\emilia williams\Screenshot 2026-06-25 123004.png" alt="Emilia">
+                </div>
+                <div class="text-card">
+                    <h3>Unlocking for you.</h3>
+                    <p>I hope to get a subscription from my love Emilia so that I also can be a part of her exclusive community.</p>
+                    <a href="https://onlyfans.com/imeemily" target="_blank" class="cta-btn">BECOME A VIP MEMBER</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal-section finale">
+            <h2 style="font-family:'Playfair Display'; font-size: 3.5rem;">This is your Universe.</h2>
+            <div class="sajan-tag">
+                Made with <span class="heart-icon">❤</span> by Sajan
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- 1. SEQUENCE MANAGER ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const popup = document.getElementById('welcome-popup');
+                const gate = document.getElementById('entry-gate');
+                const gateContent = document.getElementById('gate-content');
+                
+                popup.style.opacity = '0';
+                popup.style.transform = 'scale(1.1)';
+                popup.style.visibility = 'hidden';
+                
+                // Show Entry Gate
+                setTimeout(() => {
+                    gate.style.opacity = '1';
+                    gateContent.classList.add('show');
+                }, 1000);
+            }, 3800); 
+        });
+
+        // --- 2. ADVANCED PARALLAX PARTICLE ENGINE ---
+        const particleWrappers = [];
+
+        function createParticles() {
+            const container = document.getElementById('bokeh');
+            const totalHearts = 60;
+            const totalDust = 80;
+
+            for(let i=0; i<totalHearts; i++) {
+                createParticleElement(container, 'heart', '❤');
+            }
+
+            for(let i=0; i<totalDust; i++) {
+                createParticleElement(container, 'dust', '');
+            }
+        }
+
+        function createParticleElement(container, type, content) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'particle-wrapper';
+            
+            const particle = document.createElement('div');
+            particle.className = type;
+            particle.innerHTML = content;
+
+            const size = Math.random() * (type === 'heart' ? 25 : 4) + (type === 'heart' ? 10 : 2);
+            const left = Math.random() * 100; 
+            const duration = Math.random() * 15 + 10; 
+            const delay = Math.random() * -25; 
+            
+            const depth = Math.random(); 
+            const speedMultiplier = depth * 1.5 + 0.2; 
+            const blur = depth > 0.7 ? 3 : depth < 0.3 ? 0 : 1;
+            const opacity = (1 - depth) * 0.6 + 0.2;
+
+            wrapper.style.left = `${left}vw`;
+            wrapper.setAttribute('data-speed', speedMultiplier);
+            
+            particle.style.fontSize = `${size}px`;
+            if (type === 'dust') {
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+            }
+            
+            particle.style.filter = `blur(${blur}px)`;
+            particle.style.opacity = opacity;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.animationDelay = `${delay}s`;
+
+            wrapper.appendChild(particle);
+            container.appendChild(wrapper);
+            particleWrappers.push(wrapper);
+        }
+
+        createParticles();
+
+        let scrollY = window.scrollY;
+        let ticking = false;
+
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    particleWrappers.forEach(wrapper => {
+                        const speed = parseFloat(wrapper.getAttribute('data-speed'));
+                        wrapper.style.transform = `translateY(${scrollY * speed * -0.5}px)`;
+                    });
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // --- 3. START EXPERIENCE ---
+        function startExperience() {
+            const gate = document.getElementById('entry-gate');
+            gate.style.opacity = '0';
+            gate.style.transform = 'scale(1.5)';
+            gate.style.filter = 'blur(10px)';
+
+            const bgMusic = document.getElementById('bgMusic');
+            bgMusic.volume = 0.5; 
+            bgMusic.currentTime = 20; 
+            
+            bgMusic.play().catch(error => console.log("Audio play failed:", error));
+            
+            setTimeout(() => {
+                gate.style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+                window.scrollTo(0, 0); 
+                handleScroll(); 
+            }, 1200);
+        }
+
+        // --- 4. SCROLL REVEAL LOGIC ---
+        function handleScroll() {
+            const sections = document.querySelectorAll('.reveal-section');
+            sections.forEach(sec => {
+                const top = sec.getBoundingClientRect().top;
+                if(top < window.innerHeight * 0.85) {
+                    sec.classList.add('reveal');
+                }
+            });
+        }
+        window.addEventListener('scroll', handleScroll);
+
+        // --- 5. 3D PHOTO TILT INTERACTION ---
+        const card = document.getElementById('tilt-card');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / card.clientWidth - 0.5;
+            const y = (e.clientY - rect.top) / card.clientHeight - 0.5;
+            card.style.transform = `perspective(1000px) rotateX(${y * -20}deg) rotateY(${x * 20}deg) scale(1.03)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `perspective(1000px) rotateY(-15deg) rotateX(0deg)`;
+        });
+    </script>
+</body>
+</html>
